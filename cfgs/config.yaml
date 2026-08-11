@@ -1,0 +1,82 @@
+defaults:
+  - _self_
+  - task@_global_: kitchen_microwave
+  - override hydra/launcher: submitit_local
+
+
+exp_name: 'test'
+model_name: 'cem'
+experiment: exp
+
+
+num_seed_frames: 4000
+eval_every_frames: 5000
+num_eval_episodes: 10
+
+
+save_snapshot: false
+use_tb: false
+
+
+frame_stack: 3
+action_repeat: 1
+discount: 0.99
+replay_buffer_size: 50000
+replay_buffer_num_workers: 4
+nstep: 3
+batch_size: 256
+lr: 1e-4
+feature_dim: 50
+mask_pred_coeff: 0.25
+noisy_mask_drop: 0.
+reward_scaling: 20.
+has_success_metric: true
+use_concept: true
+use_recons_reward: true
+use_pixel_reward: false
+
+
+seed: 1
+device: cuda
+save_video: true
+save_mask: false
+height: 84
+width: 84
+render_height: 256
+render_width: 256
+
+
+agent:
+  _target_: drqv2.DrQV2Agent
+  obs_shape: ??? # to be specified later
+  action_shape: ??? # to be specified later
+  device: ${device}
+  lr: ${lr}
+  critic_target_tau: 0.01
+  update_every_steps: 2
+  use_tb: ${use_tb}
+  num_expl_steps: 2000
+  hidden_dim: 1024
+  feature_dim: ${feature_dim}
+  stddev_schedule: ${stddev_schedule}
+  stddev_clip: 0.3
+  task: ???
+  mask_pred_coeff: ${mask_pred_coeff}
+  use_concept: ${use_concept}
+  use_recons_reward: ${use_recons_reward}
+
+
+hydra:
+  run:
+    dir: ./exp_local/${exp_name}/${model_name}/${now:%Y.%m.%d}/${now:%H%M%S}_${hydra.job.override_dirname}
+  sweep:
+    dir: ./exp/${now:%Y.%m.%d}/${now:%H%M}_${agent_cfg.experiment}
+    subdir: ${hydra.job.num}
+  launcher:
+    timeout_min: 4300
+    cpus_per_task: 10
+    gpus_per_node: 1
+    tasks_per_node: 1
+    mem_gb: 160
+    nodes: 1
+    submitit_folder: ./exp/${now:%Y.%m.%d}/${now:%H%M%S}_${agent_cfg.experiment}/.slurm

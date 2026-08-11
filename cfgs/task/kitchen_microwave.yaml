@@ -1,0 +1,6 @@
+defaults:
+  - kitchen
+  - _self_
+
+task_name: microwave
+sub_tasks: [microwave]

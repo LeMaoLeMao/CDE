@@ -1,0 +1,6 @@
+defaults:
+  - kitchen
+  - _self_
+
+task_name: slide cabinet
+sub_tasks: [slide cabinet]

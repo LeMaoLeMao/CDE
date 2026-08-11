@@ -1,0 +1,6 @@
+env_name: franka kitchen
+camera_name: eye_in_hand
+random_task: true
+pixel_thresh: 80
+num_train_frames: 300010
+stddev_schedule: 'linear(1.0,0.1,150000)'

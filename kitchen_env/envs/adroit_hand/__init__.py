@@ -1,0 +1,4 @@
+from kitchen_env.envs.adroit_hand.adroit_door import AdroitHandDoorEnv
+from kitchen_env.envs.adroit_hand.adroit_hammer import AdroitHandHammerEnv
+from kitchen_env.envs.adroit_hand.adroit_pen import AdroitHandPenEnv
+from kitchen_env.envs.adroit_hand.adroit_relocate import AdroitHandRelocateEnv

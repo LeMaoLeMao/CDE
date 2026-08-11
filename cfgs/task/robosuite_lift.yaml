@@ -1,0 +1,6 @@
+defaults:
+  - robosuite
+  - _self_
+
+task_name: Lift
+sub_tasks: [cubeA]

@@ -1,0 +1,5 @@
+env_name: robosuite
+camera_name: robot0_eye_in_hand
+pixel_thresh: 80
+num_train_frames: 300010
+stddev_schedule: 'linear(1.0,0.1,50000)'
